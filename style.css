@@ -51,7 +51,7 @@ nav a[aria-current] { box-shadow:0 2px currentColor }
 /* Lobby. Artwork is aligned by stage height and crops at the sides. */
 .hero { padding-top:var(--bar); background:#110b14 }
 .stage { position:relative; overflow:hidden; height:max(270px,min(calc(100svh - var(--bar)),214vw),32vw); container-type:size; isolation:isolate; text-align:center }
-.scene { position:absolute; inset:0; z-index:-2; background:url(assets/hall-wide.webp) center top / max(100%,237.22cqh) 100% no-repeat }
+.scene { position:absolute; inset:0; z-index:-2; background:url(assets/hall-wide.webp?v=de350b82ad4d) center top / auto 100% no-repeat }
 .stage::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(0deg,#0c0b16 0%,transparent 14%,transparent 92%,#130b1840 100%); pointer-events:none }
 .stage h1,.stage p,.lower { margin:0; position:absolute; left:50%; transform:translate(-50%,-50%) }
 #title { width:min(78cqh,62cqw); height:25cqh; top:20.9%; filter:drop-shadow(0 3px 8px #210919ee) drop-shadow(0 0 16px #f1538226) }
@@ -61,15 +61,15 @@ nav a[aria-current] { box-shadow:0 2px currentColor }
 .lower { top:91.8%; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:44px; min-width:100px; gap:9px; font-weight:700; font-size:clamp(14px,1.91cqh,22px); text-shadow:0 1px 8px #0c0710,0 2px 3px #0c0710; letter-spacing:.07em; line-height:1.1; color:#ffe9c3 }
 .lower svg { width:18px; height:auto; color:#ffcd84; filter:drop-shadow(0 2px 2px #0d0610) }
 .lower:hover { color:#ffbfce }
-@container (aspect-ratio < 1.45) {
-  .scene { background-image:url(assets/hall-medium.webp); background-size:max(100%,137.86cqh) 100% }
+@container (aspect-ratio < 1.58) {
+  .scene { background-image:url(assets/hall-medium.webp?v=76075637408a) }
   #title { top:21%; width:61cqh; height:20cqh }
   .open { font-size:clamp(13px,3.25cqh,39px) }
   .pitch { top:38%; font-size:clamp(13px,3.1cqh,36px) }
   .pitch:lang(ja) { font-size:clamp(12px,2.84cqh,34px) }
 }
 @container (aspect-ratio < 1.035) {
-  .scene { background-image:url(assets/hall-slim.webp); background-size:max(100%,80cqh) 100% }
+  .scene { background-image:url(assets/hall-slim.webp?v=e6c248cf3e5c) }
   #title { width:53cqh; max-width:88%; height:15.8cqh; top:23.7% }
   .pitch { top:35.5%; font-size:clamp(14px,2.6cqh,34px) }
   .pitch:lang(ja) { font-size:clamp(14px,2.27cqh,29px) }
@@ -77,7 +77,7 @@ nav a[aria-current] { box-shadow:0 2px currentColor }
   .lower { top:92% }
 }
 @container (aspect-ratio < .665) {
-  .scene { background-image:url(assets/hall-phone.webp); background-size:max(100%,63cqh) 100% }
+  .scene { background-image:url(assets/hall-phone.webp?v=d00406d07f88) }
   #title { top:22.2%; width:min(88cqw,49cqh); height:15cqh }
   .pitch { top:34%; font-size:clamp(14px,min(4.5cqw,2.47cqh),30px); letter-spacing:.01em }
   .pitch:lang(ja) { font-size:clamp(13px,min(4.38cqw,2.2cqh),25px); letter-spacing:-.02em }
