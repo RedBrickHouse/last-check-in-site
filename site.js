@@ -70,7 +70,7 @@
   // The indicator only observes the viewport. Scrolling never writes to the URL.
   function currentFloor() {
     const bar = header.getBoundingClientRect().bottom;
-    const line = bar + (innerHeight - bar) * .42;
+    const line = bar + Math.min(346, (innerHeight - bar) * .42);
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 1) return floors.at(-1);
     return floors.filter(f => f.getBoundingClientRect().top <= line).pop() || floors[0];
   }
@@ -201,7 +201,62 @@
     if (!e.defaultPrevented && ['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(e.key)) interrupt();
   });
 
+  // Drag over the rooms to preview a stop, then follow that same fragment link.
+  // No scroll or wheel events are cancelled. Keyboard and single taps use native links.
+  const map = $('#floors');
+  let drag = null;
+  function clearGuideDrag() {
+    if (!drag) return;
+    const id = drag.pointer;
+    drag.target?.classList.remove('aim');
+    map.classList.remove('dragging');
+    drag = null;
+    if (map.hasPointerCapture(id)) map.releasePointerCapture(id);
+  }
+  function pointedRoom(event) {
+    const box = map.getBoundingClientRect();
+    if (event.clientX < box.left - 18 || event.clientX > box.right + 18) return null;
+    const y = event.clientY;
+    const low = stops[0].getBoundingClientRect(), high = stops.at(-1).getBoundingClientRect();
+    if (y < high.top - 24 || y > low.bottom + 24) return null;
+    return stops.find(a => {
+      const r = a.getBoundingClientRect();
+      return y >= r.top && y < r.bottom;
+    }) || (y < high.top ? stops.at(-1) : stops[0]);
+  }
+  map.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || !e.target.closest('a') || e.altKey || e.metaKey || e.shiftKey || e.ctrlKey) return;
+    drag = {pointer:e.pointerId, y:e.clientY, moved:false};
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    if (!drag.moved) {
+      if (Math.abs(e.clientY - drag.y) < 8) return;
+      drag.moved = true;
+      map.setPointerCapture(drag.pointer);
+      map.classList.add('dragging');
+    }
+    const a = pointedRoom(e);
+    if (drag.target !== a) {
+      drag.target?.classList.remove('aim');
+      drag.target = a;
+      a?.classList.add('aim');
+    }
+  }, {passive:true});
+  window.addEventListener('pointerup', e => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const a = drag.moved && pointedRoom(e);
+    clearGuideDrag();
+    if (a) a.click();
+  });
+  window.addEventListener('pointercancel', clearGuideDrag);
+  window.addEventListener('blur', clearGuideDrag);
+  map.addEventListener('lostpointercapture', e => {
+    if (e.target === map) clearGuideDrag();
+  });
+
   function toggle(control, open) {
+    if (control === call && !open) clearGuideDrag();
     control.setAttribute('aria-expanded', open);
     $('#' + control.getAttribute('aria-controls')).classList.toggle('open', open);
   }
@@ -232,6 +287,7 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
+      clearGuideDrag();
       const open = [call,menu].find(e => e.getAttribute('aria-expanded') === 'true');
       if (open) {
         closePanels();
@@ -241,7 +297,7 @@
     const link = event.target.closest('#floors a');
     if (link && ['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
       const index = stops.indexOf(link);
-      const next = {Home:0, End:stops.length-1, ArrowUp:index-1, ArrowDown:index+1}[event.key];
+      const next = {Home:0, End:stops.length-1, ArrowUp:index+1, ArrowDown:index-1}[event.key];
       event.preventDefault();
       stops[(next + stops.length) % stops.length].focus();
     }
@@ -250,7 +306,7 @@
     if (!lift.contains(e.target)) toggle(call, false);
     if (!e.target.closest('#links, #menu')) toggle(menu, false);
   });
-  for (const query of ['(max-width:900px)','(min-width:1100px) and (min-height:620px) and (min-aspect-ratio:8/5)']) {
+  for (const query of ['(max-width:900px)','(min-width:1100px) and (min-height:600px) and (min-aspect-ratio:6/5)']) {
     matchMedia(query).addEventListener('change', closePanels);
   }
 
@@ -284,7 +340,7 @@
         loadFloor(entry.target);
         observer.unobserve(entry.target);
       }
-    }, {rootMargin:Math.min(760,Math.round(innerHeight * .77)) + 'px 0px'});
+    }, {rootMargin:Math.min(420,Math.round(innerHeight * .50)) + 'px 0px'});
     floors.slice(1).forEach(floor => observer.observe(floor));
   }
   applyLanguage(initial());
@@ -300,6 +356,6 @@
   addEventListener('scroll', startWatching, {once:true,passive:true});
   addEventListener('load', () => {
     queueIndicator();
-    setTimeout(startWatching, 450);
+    setTimeout(startWatching, floors[1].getBoundingClientRect().top < innerHeight ? 0 : 450);
   }, {once:true});
 })();
