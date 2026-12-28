@@ -51,13 +51,8 @@
     const logo = $('#title img');
     logo.src = 'assets/neon-' + code + '.png';
     logo.alt = code === 'en' ? t.name : t.name + ' | LAST CHECK-IN';
+    all('[data-alt]').forEach(el => el.alt = t[el.dataset.alt]);
     all('[data-copy]').forEach(el => el.textContent = t[el.dataset.copy]);
-    // Keep each genre together on small screens.
-    const genre = $('.genre span');
-    const [action, sign, hotel] = t.genre.split(/ ([·×]) /);
-    const second = document.createElement('span');
-    second.textContent = hotel;
-    genre.replaceChildren(action + ' ' + sign + ' ', second);
     all('[data-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.label]));
     all('[data-lang]').forEach(el => el.setAttribute('aria-pressed', el.dataset.lang === code));
     highlight();
@@ -90,10 +85,10 @@
   });
   matchMedia('(max-width:900px)').addEventListener('change', () => showMenu(false));
 
-  const sections = [$('#story'),$('#hotel'),$('#info')];
+  const sections = [$('#story'),$('#hotel')];
   function highlight() {
     const here = sections.filter(el => el.getBoundingClientRect().top < innerHeight * .42).pop();
-    const active = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1 ? 'info' : here?.id;
+    const active = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1 ? 'hotel' : here?.id;
     if (active === hoverSection) return;
     hoverSection = active;
     all('nav a').forEach(a => {
