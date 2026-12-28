@@ -648,14 +648,6 @@ main::after {
 }
 .lower:focus-visible,.up:focus-visible { outline:2px solid #ffdc92; outline-offset:-2px; background-color:#150c17d6 }
 .lower:focus-visible span,.lower:hover span { color:#fff2cf; text-decoration:underline; text-underline-offset:4px }
-.lift[data-stop="1"] .level::after { content:"·"; margin-left:10px; color:#d7a96a; pointer-events:none }
-#call .level::after { margin-left:6px }
-@media (max-width:399px) {
-  #call .level::after { margin-left:4px }
-}
-@media (max-width:379px) {
-  #call .level::after { display:none }
-}
 /* The strip travels with the lit row, from the base of the building to the roof. */
 #floors::after {
   content:""; grid-column:1; grid-row:7;
