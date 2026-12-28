@@ -316,11 +316,12 @@
     button.addEventListener('click', () => {
       const here = currentFloor();
       const before = here.getBoundingClientRect().top;
+      const atFooter = scrollY + innerHeight >= root.scrollHeight - 1;
       applyLanguage(button.dataset.lang, true);
       // Keep the same room in view if translated paragraphs change the height above it.
       const edge = here === floors[0] ? 0 : header.getBoundingClientRect().bottom;
       const offset = Math.abs(before - edge) < 4 ? edge : before;
-      const top = Math.round(scrollY + here.getBoundingClientRect().top - offset);
+      const top = atFooter ? root.scrollHeight - innerHeight : Math.round(scrollY + here.getBoundingClientRect().top - offset);
       if (top !== scrollY) scrollTo({top,behavior:'instant'});
       indicate(currentFloor());
       closePanels();

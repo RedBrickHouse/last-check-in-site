@@ -59,8 +59,6 @@ const copy = {
     "room5": "레스토랑",
     "floor5": "5층 레스토랑",
     "toLounge": "2층 라운지로",
-    "developer": "개발",
-    "publisher": "퍼블리싱",
     "toLobby": "로비로"
   },
   "en": {
@@ -123,8 +121,6 @@ const copy = {
     "room5": "Restaurant",
     "floor5": "5F Restaurant",
     "toLounge": "To the 2F lounge",
-    "developer": "Developer",
-    "publisher": "Publisher",
     "toLobby": "Back to lobby"
   },
   "zh": {
@@ -187,8 +183,6 @@ const copy = {
     "room5": "餐厅",
     "floor5": "5楼 餐厅",
     "toLounge": "前往2楼酒廊",
-    "developer": "开发",
-    "publisher": "发行",
     "toLobby": "回到大堂"
   },
   "ja": {
@@ -251,8 +245,6 @@ const copy = {
     "room5": "レストラン",
     "floor5": "5階 レストラン",
     "toLounge": "2階のラウンジへ",
-    "developer": "開発",
-    "publisher": "パブリッシャー",
     "toLobby": "ロビーへ"
   }
 };
