@@ -81,6 +81,8 @@
     // Warm the following stop while the visitor reads this one.
     if (floor !== floors[0]) loadFloor(floor.nextElementSibling);
     const i = floor.dataset.floor;
+    lift.dataset.stop = i;
+    map.style.setProperty('--rise', i - 1);
     const t = copy[lang];
     const chapter = i >= 4 ? '#hotel' : i >= 2 ? '#story' : '#top';
     all('.level').forEach(e => e.textContent = t['number' + i]);

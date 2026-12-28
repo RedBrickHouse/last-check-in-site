@@ -43,9 +43,9 @@ const copy = {
     "selectFloor": "층 선택",
     "suite": "벽등 아래 침대와 협탁을 둔 객실",
     "dining": "샹들리에 아래 두 사람을 위해 차린 촛불 식탁",
-    "number1": "1층",
+    "number1": "L",
     "room1": "로비",
-    "floor1": "1층 로비",
+    "floor1": "L · 로비",
     "number2": "2층",
     "room2": "라운지",
     "floor2": "2층 라운지",
@@ -57,7 +57,11 @@ const copy = {
     "floor4": "4층 객실",
     "number5": "5층",
     "room5": "레스토랑",
-    "floor5": "5층 레스토랑"
+    "floor5": "5층 레스토랑",
+    "toLounge": "2층 라운지로",
+    "developer": "개발",
+    "publisher": "퍼블리싱",
+    "toLobby": "로비로"
   },
   "en": {
     "skip": "Skip to main content",
@@ -103,9 +107,9 @@ const copy = {
     "selectFloor": "Choose a floor",
     "suite": "A guest room with a bed and softly lit nightstands",
     "dining": "A candlelit table set for two beneath the chandeliers",
-    "number1": "1F",
+    "number1": "L",
     "room1": "Lobby",
-    "floor1": "1F Lobby",
+    "floor1": "L · Lobby",
     "number2": "2F",
     "room2": "Lounge",
     "floor2": "2F Lounge",
@@ -117,7 +121,11 @@ const copy = {
     "floor4": "4F Guest room",
     "number5": "5F",
     "room5": "Restaurant",
-    "floor5": "5F Restaurant"
+    "floor5": "5F Restaurant",
+    "toLounge": "To the 2F lounge",
+    "developer": "Developer",
+    "publisher": "Publisher",
+    "toLobby": "Back to lobby"
   },
   "zh": {
     "skip": "跳至正文",
@@ -163,9 +171,9 @@ const copy = {
     "selectFloor": "选择楼层",
     "suite": "客房里，壁灯照亮了床和床头柜",
     "dining": "吊灯下，为两人摆好的烛光餐桌",
-    "number1": "1楼",
+    "number1": "L",
     "room1": "大堂",
-    "floor1": "1楼 大堂",
+    "floor1": "L · 大堂",
     "number2": "2楼",
     "room2": "酒廊",
     "floor2": "2楼 酒廊",
@@ -177,7 +185,11 @@ const copy = {
     "floor4": "4楼 客房",
     "number5": "5楼",
     "room5": "餐厅",
-    "floor5": "5楼 餐厅"
+    "floor5": "5楼 餐厅",
+    "toLounge": "前往2楼酒廊",
+    "developer": "开发",
+    "publisher": "发行",
+    "toLobby": "回到大堂"
   },
   "ja": {
     "skip": "本文へ",
@@ -223,9 +235,9 @@ const copy = {
     "selectFloor": "階を選ぶ",
     "suite": "ベッドとサイドテーブルを照らす客室の灯り",
     "dining": "シャンデリアの下、二人分の食器とろうそくが並ぶテーブル",
-    "number1": "1階",
+    "number1": "L",
     "room1": "ロビー",
-    "floor1": "1階 ロビー",
+    "floor1": "L · ロビー",
     "number2": "2階",
     "room2": "ラウンジ",
     "floor2": "2階 ラウンジ",
@@ -237,6 +249,10 @@ const copy = {
     "floor4": "4階 客室",
     "number5": "5階",
     "room5": "レストラン",
-    "floor5": "5階 レストラン"
+    "floor5": "5階 レストラン",
+    "toLounge": "2階のラウンジへ",
+    "developer": "開発",
+    "publisher": "パブリッシャー",
+    "toLobby": "ロビーへ"
   }
 };

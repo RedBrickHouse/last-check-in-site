@@ -59,9 +59,9 @@
   "inLanguage": "ko"
 }
 </script>
-  <link rel="stylesheet" href="style.css?v=5ddeee7d07bd">
-  <script src="copy.js?v=daa58337564d" defer blocking="render"></script>
-  <script src="site.js?v=341f8cbd14e0" defer blocking="render"></script>
+  <link rel="stylesheet" href="style.css?v=2c4d6c4a60a9">
+  <script src="copy.js?v=ff7a99626ebf" defer blocking="render"></script>
+  <script src="site.js?v=a2866586ec90" defer blocking="render"></script>
 </head>
 <body>
   <a class="skip" href="#story" data-copy="skip">본문 바로가기</a>
@@ -72,14 +72,14 @@
         <img class="bell" src="assets/bell.png" width="32" height="25" alt="">
         <img class="word" src="assets/wordmark.png" alt="LAST CHECK-IN" width="148" height="14">
       </a>
-      <div class="lift">
-        <button id="call" aria-expanded="false" aria-controls="floors" aria-label="층 선택, 1층 로비">
-          <span class="level">1층</span><span class="room-name">로비</span>
+      <div class="lift" data-stop="1">
+        <button id="call" aria-expanded="false" aria-controls="floors" aria-label="층 선택, L · 로비">
+          <span class="level">L</span><span class="room-name">로비</span>
         </button>
-        <div class="display" aria-hidden="true"><span class="level">1층</span><span class="room-name">로비</span></div>
+        <div class="display" aria-hidden="true"><span class="level">L</span><span class="room-name">로비</span></div>
         <nav id="floors" aria-label="층별 둘러보기" data-label="tour">
           <p data-copy="tour" aria-hidden="true">층별 둘러보기</p>
-          <a draggable="false" href="#top" data-label="floor1" aria-label="1층 로비"><b aria-hidden="true">1</b><span data-copy="room1">로비</span></a>
+          <a draggable="false" href="#top" data-label="floor1" aria-label="L · 로비"><b aria-hidden="true">L</b><span data-copy="room1">로비</span></a>
           <a draggable="false" href="#story" data-label="floor2" aria-label="2층 라운지"><b aria-hidden="true">2</b><span data-copy="room2">라운지</span></a>
           <a draggable="false" href="#return" data-label="floor3" aria-label="3층 복도"><b aria-hidden="true">3</b><span data-copy="room3">복도</span></a>
           <a draggable="false" href="#hotel" data-label="floor4" aria-label="4층 객실"><b aria-hidden="true">4</b><span data-copy="room4">객실</span></a>
@@ -111,7 +111,7 @@
         <p class="pitch" data-copy="pitch">살아남기 위한 마지막 체크인</p>
         <p class="open" data-copy="open">정상영업중</p>
         <div class="scene" role="img" data-label="lobby" aria-label="샹들리에 아래 붉은 조끼를 입은 인물과 가면을 쓴 인물, 흰 천에 싸인 형체와 카트가 보이는 프런트"></div>
-        <a class="lower" href="#story"><span data-copy="discover">야간 영업</span><svg width="23" height="19" viewBox="0 0 23 19" aria-hidden="true" fill="currentColor"><path id="angle" d="M1 0h4v2h3v2h3v2h1V4h3V2h3V0h4v3h-3v2h-3v2h-3v2h-3V7H7V5H4V3H1z"/><use href="#angle" y="9"/></svg></a>
+        <a class="lower" href="#story"><span data-copy="discover">야간 영업</span><span data-copy="toLounge">2층 라운지로</span><i aria-hidden="true">›</i></a>
       </div>
     </section>
     <section class="floor lounge" id="story" data-floor="2" tabindex="-1" aria-labelledby="outside">
@@ -186,14 +186,20 @@
   <footer>
     <div class="wrap foot">
       <div class="partners">
-        <img src="assets/alted-symbol.png" alt="Alted" width="320" height="320" loading="lazy" draggable="false">
-        <img src="assets/rbh-symbol.svg" alt="RED BRICK HOUSE" width="104" height="64" loading="lazy" draggable="false">
+        <div class="credit">
+          <img src="assets/alted-symbol.png" alt="" width="320" height="320" loading="lazy" draggable="false">
+          <div><span data-copy="developer">개발</span><strong lang="en">Alted</strong></div>
+        </div>
+        <div class="credit">
+          <img src="assets/rbh-symbol.svg" alt="" width="104" height="64" loading="lazy" draggable="false">
+          <div><span data-copy="publisher">퍼블리싱</span><strong lang="en">RED BRICK HOUSE</strong></div>
+        </div>
       </div>
-      <a class="up square" href="#top" data-label="top" aria-label="라스트 체크인 처음으로">
-        <svg width="23" height="20" viewBox="0 0 23 20" fill="currentColor" aria-hidden="true"><use href="#angle" y="6"/></svg>
+      <a class="up" href="#top">
+        <svg width="23" height="10" viewBox="0 0 23 10" fill="currentColor" aria-hidden="true"><path d="M1 0h4v2h3v2h3v2h1V4h3V2h3V0h4v3h-3v2h-3v2h-3v2h-3V7H7V5H4V3H1z"/></svg>
+        <span data-copy="toLobby">로비로</span>
       </a>
     </div>
   </footer>
-
 </body>
 </html>
